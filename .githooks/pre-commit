@@ -1,0 +1,15 @@
+#!/bin/sh
+# Blocks the commit unless the Playwright e2e suite passes.
+# Bypass in an emergency: git commit --no-verify
+
+echo "pre-commit: running e2e tests (build + playwright)..."
+
+if npx playwright test; then
+  echo "pre-commit: e2e passed."
+  exit 0
+fi
+
+echo ""
+echo "pre-commit: e2e FAILED - commit blocked."
+echo "Fix the failures, re-run 'git add .' if needed, and commit again."
+exit 1
