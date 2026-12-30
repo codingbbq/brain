@@ -15,8 +15,12 @@
 
 <section class={['grid h-dvh snap-start snap-always place-items-center p-6 md:p-12', theme]}>
 	<figure class="max-w-2xl">
-		<blockquote class="font-serif text-[clamp(1.4rem,4vw,2.2rem)] leading-snug text-balance">
-			{quote.text}
+		<blockquote
+			class="font-serif text-[clamp(1.4rem,4vw,2.2rem)] leading-snug text-balance [&_p+p]:mt-4"
+		>
+			<!-- Safe: html comes from our own .md files, rendered at build time -->
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+			{@html quote.html}
 		</blockquote>
 
 		<figcaption class="mt-6 flex items-center justify-between gap-4">

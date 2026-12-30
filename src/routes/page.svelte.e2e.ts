@@ -5,11 +5,6 @@ test('has the page heading', async ({ page }) => {
 	await expect(page.locator('h1')).toHaveText('Brain');
 });
 
-test('renders one card per quote', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('blockquote')).toHaveCount(4);
-});
-
 test('each card has its own like state', async ({ page }) => {
 	await page.goto('/');
 	const likes = page.getByRole('button', { name: 'Like quote' });
@@ -28,4 +23,22 @@ test('j and k move between cards', async ({ page }) => {
 	await expect(quotes.nth(1)).toBeInViewport();
 	await page.keyboard.press('k');
 	await expect(quotes.nth(0)).toBeInViewport();
+});
+
+test('renders one card per entry in the book file', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('blockquote')).toHaveCount(6); // update when you add entries
+});
+
+test('renders markdown, not raw syntax', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('blockquote em').first()).toHaveText(
+		'What kind of people get to become rich ?'
+	);
+	await expect(page.getByText('_What kind')).toHaveCount(0);
+});
+
+test('frontmatter does not leak into the feed', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.getByText('status: reading')).toHaveCount(0);
 });
