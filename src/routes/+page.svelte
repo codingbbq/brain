@@ -2,6 +2,8 @@
 	import QuoteCard from '#lib/components/QuoteCard.svelte';
 	import type { Quote } from '#lib/types/types.ts';
 
+	let feed: HTMLElement | undefined = $state();
+
 	const quotes: Quote[] = [
 		{
 			id: 'htgr-1',
@@ -28,14 +30,44 @@
 			author: 'Felix Dennis'
 		}
 	];
+
+	function go(direction: 1 | -1) {
+		if (!feed) return;
+		const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		feed.scrollBy({
+			top: direction * feed.clientHeight,
+			behavior: reduceMotion ? 'auto' : 'smooth'
+		});
+	}
+
+	function onkeydown(e: KeyboardEvent) {
+		if (e.ctrlKey || e.metaKey || e.altKey) return;
+		// Don't hijack keys while typing (we'll add inputs later)
+		if ((e.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return;
+
+		if (e.key === 'ArrowDown' || e.key === 'j') {
+			e.preventDefault();
+			go(1);
+		} else if (e.key === 'ArrowUp' || e.key === 'k') {
+			e.preventDefault();
+			go(-1);
+		}
+	}
 </script>
+
+<svelte:window {onkeydown} />
 
 <h1 class="sr-only">Brain</h1>
 
-<main
-	class="h-dvh snap-y snap-mandatory overflow-y-auto bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100"
->
+<main bind:this={feed} class="h-dvh snap-y snap-mandatory overflow-y-auto">
 	{#each quotes as quote (quote.id)}
 		<QuoteCard {quote} />
 	{/each}
+
+	<p
+		aria-hidden="true"
+		class="pointer-events-none fixed inset-x-0 bottom-4 hidden text-center text-xs tracking-wide text-stone-500/70 md:block"
+	>
+		<kbd>J</kbd> / <kbd>K</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> to navigate
+	</p>
 </main>

@@ -18,3 +18,14 @@ test('each card has its own like state', async ({ page }) => {
 	await expect(likes.first()).toHaveAttribute('aria-pressed', 'true');
 	await expect(likes.nth(1)).toHaveAttribute('aria-pressed', 'false');
 });
+
+test('j and k move between cards', async ({ page }) => {
+	await page.goto('/');
+	const quotes = page.locator('blockquote');
+
+	await expect(quotes.nth(0)).toBeInViewport();
+	await page.keyboard.press('j');
+	await expect(quotes.nth(1)).toBeInViewport();
+	await page.keyboard.press('k');
+	await expect(quotes.nth(0)).toBeInViewport();
+});

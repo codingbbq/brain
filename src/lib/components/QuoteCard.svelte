@@ -1,7 +1,10 @@
 <script lang="ts">
 	import type { Quote } from '#lib/types/types.ts';
+	import { themeFor } from '#lib/utils/themes.ts';
 
 	let { quote }: { quote: Quote } = $props();
+
+	const theme = $derived(themeFor(quote.id));
 
 	let liked = $state(false);
 
@@ -10,14 +13,14 @@
 	}
 </script>
 
-<section class="grid h-dvh snap-start snap-always place-items-center p-6">
+<section class={['grid h-dvh snap-start snap-always place-items-center p-6 md:p-12', theme]}>
 	<figure class="max-w-2xl">
 		<blockquote class="font-serif text-[clamp(1.4rem,4vw,2.2rem)] leading-snug text-balance">
 			{quote.text}
 		</blockquote>
 
 		<figcaption class="mt-6 flex items-center justify-between gap-4">
-			<div class="text-sm tracking-wide text-stone-500 dark:text-stone-400">
+			<div class="text-sm tracking-wide opacity-60">
 				<cite class="font-medium not-italic">{quote.book}</cite>
 				<span aria-hidden="true">·</span>
 				{quote.author}
@@ -30,7 +33,7 @@
 				onclick={toggleLike}
 				class={[
 					'rounded-full p-2 transition-colors hover:scale-110 active:scale-90',
-					liked ? 'text-rose-500' : 'text-stone-400 hover:text-stone-600'
+					liked ? 'text-rose-500' : 'opacity-40 hover:opacity-70'
 				]}
 			>
 				<svg
