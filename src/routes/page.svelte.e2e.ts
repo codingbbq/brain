@@ -1,22 +1,20 @@
 import { expect, test } from '@playwright/test';
 
-test('shows the book title as the heading', async ({ page }) => {
+test('has the page heading', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.locator('h1')).toHaveText('How to Get Rich');
+	await expect(page.locator('h1')).toHaveText('Brain');
 });
 
-test('shows the quote', async ({ page }) => {
+test('renders one card per quote', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.getByRole('blockquote')).toContainText('Knowledge learned the hard way');
+	await expect(page.locator('blockquote')).toHaveCount(4);
 });
 
-test('like button toggles', async ({ page }) => {
+test('each card has its own like state', async ({ page }) => {
 	await page.goto('/');
-	const like = page.getByRole('button', { name: 'Like quote' });
+	const likes = page.getByRole('button', { name: 'Like quote' });
 
-	await expect(like).toHaveAttribute('aria-pressed', 'false');
-	await like.click();
-	await expect(like).toHaveAttribute('aria-pressed', 'true');
-	await like.click();
-	await expect(like).toHaveAttribute('aria-pressed', 'false');
+	await likes.first().click();
+	await expect(likes.first()).toHaveAttribute('aria-pressed', 'true');
+	await expect(likes.nth(1)).toHaveAttribute('aria-pressed', 'false');
 });

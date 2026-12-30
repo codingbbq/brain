@@ -1,0 +1,76 @@
+<script lang="ts">
+	import type { Quote } from '#lib/types/types.ts';
+
+	let { quote }: { quote: Quote } = $props();
+
+	let liked = $state(false);
+
+	function toggleLike() {
+		liked = !liked;
+	}
+</script>
+
+<section class="grid h-dvh snap-start snap-always place-items-center p-6">
+	<figure class="max-w-2xl">
+		<blockquote class="font-serif text-[clamp(1.4rem,4vw,2.2rem)] leading-snug text-balance">
+			{quote.text}
+		</blockquote>
+
+		<figcaption class="mt-6 flex items-center justify-between gap-4">
+			<div class="text-sm tracking-wide text-stone-500 dark:text-stone-400">
+				<cite class="font-medium not-italic">{quote.book}</cite>
+				<span aria-hidden="true">·</span>
+				{quote.author}
+			</div>
+
+			<button
+				type="button"
+				aria-label="Like quote"
+				aria-pressed={liked}
+				onclick={toggleLike}
+				class={[
+					'rounded-full p-2 transition-colors hover:scale-110 active:scale-90',
+					liked ? 'text-rose-500' : 'text-stone-400 hover:text-stone-600'
+				]}
+			>
+				<svg
+					viewBox="0 0 24 24"
+					class={['size-7', liked && 'pop']}
+					fill={liked ? 'currentColor' : 'none'}
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path
+						d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"
+					/>
+				</svg>
+			</button>
+		</figcaption>
+	</figure>
+</section>
+
+<style>
+	@keyframes pop {
+		0% {
+			transform: scale(1);
+		}
+		40% {
+			transform: scale(1.4);
+		}
+		70% {
+			transform: scale(0.9);
+		}
+		100% {
+			transform: scale(1);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.pop {
+			animation: pop 0.4s ease-out;
+		}
+	}
+</style>
